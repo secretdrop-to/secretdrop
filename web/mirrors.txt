@@ -7,6 +7,9 @@ https://secretdrop.to
 http://secretdimtmcoa7iq2lqkmwmrbze5qknena75f5xlge226jmxfrcg5yd.onion
 https://relay.secretdrop.to
 http://relaysdwbfw2ey2btzywtebmvytqqr5gw47udzw3qgx4shsqcbvuplid.onion
+https://xmr.secretdrop.to
+http://xmrsdtohptk6rfvqkcwteu3ucwg4ujd5jrf77oxtnvxaqhd76e5v4zad.onion
+xmr.secretdrop.network
 
 Source code:
 https://github.com/secretdrop-to/secretdrop
@@ -18,8 +21,8 @@ Any other address claiming to be SecretDrop is not ours.
 If these addresses ever change, we will publish a new signed message.
 -----BEGIN PGP SIGNATURE-----
 
-wnUEARYKACcFgmr2MDAJkCYw3yeG4zmmFiEEgXZxFMBbMEUAcSRgJjDfJ4bj
-OaYAABU4AQClSrlTm4kN/dD4WuPvSR67h1qK8F2kFEC45G5JYJrBcQEAhhC+
-aB857/vKHI9Rf47Y7GpmBzhi0tlfyCVHJAjcMgc=
-=AC+Q
+wnUEARYKACcFgmsPbyYJkCYw3yeG4zmmFiEEgXZxFMBbMEUAcSRgJjDfJ4bj
+OaYAACFxAP9lOIvQC9G/FIXVTS+y3p9lA+xclMAaJTucXc1NCoGrPQD8DuJy
+PVIR84xrJsGBqG3DNyvQjy/9n0Md0+10cwNgow8=
+=0vuj
 -----END PGP SIGNATURE-----

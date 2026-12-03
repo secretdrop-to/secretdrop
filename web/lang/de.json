@@ -60,8 +60,10 @@
     "output_msg_title": "Nachricht",
     "btn_new_secret": "Neues Secret erstellen",
     "deleted": "Dieses Secret wurde unwiderruflich gelöscht.",
-    "files_ready": "Zum Speichern bereit:\n{files}",
     "save_prefix": "{file} speichern",
+    "save": "Speichern",
+    "files_count": "{n} Dateien zum Speichern bereit",
+    "files_one": "1 Datei zum Speichern bereit",
     "lbl_pwd": "Passwort vom Absender",
     "e2e_note": "Wird in deinem Browser entschlüsselt. Der Schlüssel erreicht nie unseren Server.",
     "e2e_link": "So funktioniert es"

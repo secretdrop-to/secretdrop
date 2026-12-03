@@ -1,6 +1,6 @@
 'use strict';
 window._argon2Ready = new Promise(function (resolve, reject) {
-  var src = '/js/vendor/argon2.js';
+  var src = '/js/vendor/hash-wasm-argon2.min.js';
   var s = document.createElement('script');
   s.onload = function () {
     resolve();
@@ -47,17 +47,15 @@ function generateLinkKey() {
 
 async function deriveMaster(password, salt) {
   await window._argon2Ready;
-  const result = await argon2.hash({
-    pass: password.normalize('NFC'),
+  return hashwasm.argon2id({
+    password: password.normalize('NFC'),
     salt: salt,
-    type: argon2.ArgonType.Argon2id,
-    mem: 65536,
-    time: 3,
     parallelism: 1,
-    hashLen: 32,
-    distPath: '/'
+    iterations: 3,
+    memorySize: 65536,
+    hashLength: 32,
+    outputType: 'binary'
   });
-  return new Uint8Array(result.hash);
 }
 
 async function deriveSecretMaster(linkKey, password, salt) {

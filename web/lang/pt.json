@@ -60,8 +60,10 @@
     "output_msg_title": "Mensagem",
     "btn_new_secret": "Criar novo Secret",
     "deleted": "Este Secret foi eliminado de forma irrevogável.",
-    "files_ready": "Pronto para guardar:\n{files}",
     "save_prefix": "Guardar {file}",
+    "save": "Guardar",
+    "files_count": "{n} ficheiros prontos para guardar",
+    "files_one": "1 ficheiro pronto para guardar",
     "lbl_pwd": "Palavra-passe do remetente",
     "e2e_note": "Decifrado no seu navegador. A chave nunca chega ao nosso servidor.",
     "e2e_link": "Como funciona"

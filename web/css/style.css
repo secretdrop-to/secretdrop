@@ -210,6 +210,98 @@ header .theme-toggle {
 .mark-stub {
   fill: var(--mark-stub);
 }
+[data-season] .mark {
+  overflow: visible;
+}
+[data-season='christmas'] .d-christmas,
+[data-season='valentine'] .d-valentine,
+[data-season='birthday'] .d-birthday,
+[data-season='halloween'] .d-halloween {
+  display: inline;
+}
+.deco-cap {
+  fill: var(--gone);
+}
+.deco-trim {
+  fill: var(--mark-body);
+  stroke: var(--bg);
+  stroke-width: 1.4;
+  paint-order: stroke;
+}
+.deco-shaft-bg {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+.deco-shaft {
+  fill: none;
+  stroke: var(--mark-body);
+  stroke-width: 0.85;
+  stroke-linecap: round;
+}
+.deco-fletch {
+  fill: none;
+  stroke: var(--gone);
+  stroke-width: 0.85;
+  stroke-linecap: round;
+}
+.deco-heart {
+  fill: var(--gone);
+  stroke: var(--bg);
+  stroke-width: 1;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.deco-cake {
+  fill: var(--gone);
+  stroke: var(--bg);
+  stroke-width: 0.9;
+  paint-order: stroke;
+}
+.deco-icing {
+  fill: #fff;
+  stroke: var(--bg);
+  stroke-width: 0.5;
+  paint-order: stroke;
+}
+.deco-candle {
+  fill: var(--server);
+  stroke: var(--bg);
+  stroke-width: 1.1;
+  paint-order: stroke;
+}
+.deco-flame {
+  fill: var(--primary);
+  stroke: var(--bg);
+  stroke-width: 1;
+  paint-order: stroke;
+}
+.deco-ghost {
+  fill: var(--mark-body);
+  stroke: var(--bg);
+  stroke-width: 0.9;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.deco-eye {
+  fill: var(--bg);
+}
+:root[data-theme='light'] .d-birthday .deco-cake,
+:root[data-theme='light'] .d-birthday .deco-icing {
+  stroke: var(--mark-body);
+  stroke-width: 0.45;
+  paint-order: normal;
+}
+:root[data-theme='light'] .deco-ghost {
+  fill: #fff;
+  stroke: var(--mark-body);
+  stroke-width: 0.7;
+  paint-order: normal;
+}
+:root[data-theme='light'] .deco-eye {
+  fill: var(--mark-body);
+}
 .top-nav {
   display: flex;
   align-items: center;
@@ -323,7 +415,6 @@ body:has(#screen-retrieve.active) .top-link {
   width: 18px;
   height: 18px;
 }
-.theme-label,
 .theme-icon-sun {
   display: none;
 }
@@ -1166,6 +1257,47 @@ select {
 .text-preview + .text-preview {
   margin-top: 16px;
 }
+.file-list-title {
+  margin-bottom: 4px;
+  font: 600 15px/1.5 var(--font-body);
+}
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  white-space: normal;
+}
+.file-list-title + .file-row {
+  border-top: 0;
+}
+.file-name {
+  min-width: 0;
+  font: 400 15px/1.5 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.file-save {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+.saved-item + .saved-item {
+  margin-top: 20px;
+}
+.saved-item .file-row {
+  padding-bottom: 0;
+  border-top: 0;
+}
+.output-box.is-summary {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 15px/1.5 var(--font-body);
+}
 .deleted-note {
   position: relative;
   margin-top: 22px;
@@ -1462,6 +1594,9 @@ select {
 .retrieve-note a:hover {
   text-decoration-color: var(--primary-edge);
 }
+a[rel~='external']::after {
+  content: '\00a0\2197' / '';
+}
 .h3-first {
   margin-top: 0;
   margin-bottom: 16px;
@@ -1696,19 +1831,14 @@ pre {
 .pgp-hero {
   align-items: stretch;
 }
-.donate-qr-card,
-.pgp-fp-card {
+.donate-qr-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
   text-align: center;
 }
-.pgp-fp-card {
-  justify-content: flex-start;
-}
-.donate-qr-label,
-.pgp-fp-label {
+.donate-qr-label {
   color: var(--muted);
   font: 600 13.5px/1.2 var(--font-body);
 }
@@ -1740,12 +1870,12 @@ pre {
   font: 500 13px var(--font-mono);
   text-align: center;
 }
-.donate-qr-hint,
-.pgp-fp-hint {
+.donate-qr-hint {
   color: var(--muted);
   font: 400 13px/1.3 var(--font-body);
 }
 .donate-details,
+.pgp-fp-card,
 .pgp-details {
   display: flex;
   flex-direction: column;
@@ -1753,11 +1883,13 @@ pre {
   min-width: 0;
 }
 .donate-details h3,
+.pgp-fp-card h3,
 .pgp-details h3 {
   color: var(--text);
   font: 700 clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem)/1.25 var(--font-display);
 }
 .donate-address {
+  margin: 0;
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: var(--r-input);
@@ -1767,6 +1899,7 @@ pre {
   text-align: center;
   user-select: all;
   overflow-wrap: anywhere;
+  word-break: normal;
 }
 .donate-address span {
   display: inline-block;
@@ -1850,6 +1983,7 @@ pre {
 }
 .pgp-fp-value {
   width: 100%;
+  margin: 0;
   padding: 14px 12px;
   border: 1px solid var(--line);
   border-radius: var(--r-input);
@@ -1858,7 +1992,9 @@ pre {
   font: 500 15px/1.85 var(--font-mono);
   letter-spacing: 0.01em;
   white-space: pre-line;
+  word-break: normal;
   user-select: all;
+  text-align: center;
 }
 .pgp-email-row {
   display: flex;
@@ -1918,6 +2054,9 @@ pre {
   color: var(--text);
   font: 400 14px var(--font-mono);
   overflow-wrap: anywhere;
+}
+.pgp-steps code span {
+  white-space: nowrap;
 }
 .pgp-steps strong,
 .pgp-steps em {
@@ -2334,9 +2473,6 @@ pre {
   place-items: center;
   opacity: 0;
   animation: op-stamp var(--loop) ease-in-out infinite;
-}
-.op-led {
-  display: none;
 }
 .op-stamp span:last-child {
   color: var(--gone-text);

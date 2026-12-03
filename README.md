@@ -62,7 +62,7 @@ sha256sum web/js/crypto.js
 
 This shows what you were served at that moment. It cannot show what runs on our server, and it cannot rule out that a single visitor gets different code. Our [security page](https://secretdrop.to/security) lists these limits in its threat model.
 
-The HTML pages use nginx server-side includes (`<!--#include virtual="..." -->`) for the footer, the notice bar and the signed texts, so in the delivered pages these parts appear inline.
+The HTML pages use nginx server-side includes (`<!--#include virtual="..." -->`) for the footer, the notice bar, the seasonal decoration and the signed texts, so in the delivered pages these parts appear inline.
 
 ## Running it yourself
 

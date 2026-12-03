@@ -142,8 +142,10 @@ const FALLBACK = {
   'retrieve.output_msg_title': 'Message',
   'retrieve.btn_new_secret': 'Create new secret',
   'retrieve.deleted': 'This secret has been irrevocably deleted.',
-  'retrieve.files_ready': 'Ready to save:\n{files}',
   'retrieve.save_prefix': 'Save {file}',
+  'retrieve.save': 'Save',
+  'retrieve.files_count': '{n} files ready to save',
+  'retrieve.files_one': '1 file ready to save',
   'retrieve.lbl_pwd': 'Password from the sender',
   'retrieve.e2e_note': 'Decrypted in your browser. The key never reaches our server.',
   'retrieve.e2e_link': 'How it works',
@@ -318,12 +320,16 @@ function cleanupPreview() {
   }
 }
 
+const SAVE_ICON =
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+
 function clearRetrieveOutputOnly() {
   cleanupPreview();
   document.body.classList.remove('secret-open');
   document.getElementById('output').classList.remove('show');
   const box = document.getElementById('output-box');
   box.textContent = '';
+  box.classList.remove('is-summary');
   delete box.dataset.i18n;
   delete box.dataset.i18nVars;
   const btnWrap = document.getElementById('download-buttons-wrap');
@@ -1011,7 +1017,7 @@ async function storeSecret(mode) {
         if (stripMeta) f = await stripImageMetadata(f);
         const arr = new Uint8Array(await f.arrayBuffer());
         const ext = (f.name.match(/\.[A-Za-z0-9]{1,10}$/) || [''])[0];
-        const finalName = anonNames ? crypto.randomUUID() + ext : f.name;
+        const finalName = anonNames ? crypto.randomUUID().slice(0, 8) + ext : f.name;
         entries.push({ data: arr, name: finalName, mime: f.type || 'application/octet-stream' });
       }
       built = await buildEncryptedFrame('files', entries, passwordInput, fragmentKey);
@@ -1308,49 +1314,82 @@ async function openSecret() {
       } else {
         const wrap = document.getElementById('image-preview-wrap');
         const btnWrap = document.getElementById('download-buttons-wrap');
-        const fileNames = [];
+        const box = document.getElementById('output-box');
+        const multi = secret.items.length > 1;
+        const listRows = [];
         for (let i = 0; i < secret.items.length; i++) {
           const unwrapped = secret.items[i];
           const data = unwrapped.data;
           const mime = unwrapped.mime || 'application/octet-stream';
           const fileName = unwrapped.name || 'download.bin';
-          fileNames.push(fileName);
           const blob = new Blob([data], { type: mime });
           const blobUrl = URL.createObjectURL(blob);
           currentPreviewUrls.push(blobUrl);
-          const dlBtn = document.createElement('button');
-          dlBtn.className = 'btn dynamic-dl-btn';
-          setI18nText(dlBtn, 'retrieve.save_prefix', { file: fileName });
-          dlBtn.addEventListener('click', () => {
+          const save = () => {
             const a = document.createElement('a');
             a.href = blobUrl;
             a.download = fileName;
             a.click();
-          });
-          btnWrap.insertBefore(dlBtn, btnWrap.lastElementChild);
+          };
+          let preview = null;
           if (isSafePreviewableImage(mime, fileName)) {
-            const img = document.createElement('img');
-            img.className = 'image-preview';
-            img.src = blobUrl;
-            wrap.appendChild(img);
-            wrap.classList.add('show');
+            preview = document.createElement('img');
+            preview.className = 'image-preview';
+            preview.src = blobUrl;
           } else if (isPreviewableVideo(mime, fileName)) {
-            const vid = document.createElement('video');
-            vid.className = 'video-preview';
-            vid.src = blobUrl;
-            vid.controls = true;
-            wrap.appendChild(vid);
-            wrap.classList.add('show');
+            preview = document.createElement('video');
+            preview.className = 'video-preview';
+            preview.src = blobUrl;
+            preview.controls = true;
           } else if (isPreviewableText(mime, fileName)) {
-            const pre = document.createElement('pre');
-            pre.className = 'text-preview';
-            const textContent = await blob.text();
-            pre.textContent = textContent;
-            wrap.appendChild(pre);
+            preview = document.createElement('pre');
+            preview.className = 'text-preview';
+            preview.textContent = await blob.text();
+          }
+          if (!multi) {
+            const dlBtn = document.createElement('button');
+            dlBtn.className = 'btn dynamic-dl-btn';
+            setI18nText(dlBtn, 'retrieve.save_prefix', { file: fileName });
+            dlBtn.addEventListener('click', save);
+            btnWrap.insertBefore(dlBtn, btnWrap.lastElementChild);
+            if (preview) {
+              wrap.appendChild(preview);
+              wrap.classList.add('show');
+            }
+            continue;
+          }
+          const row = document.createElement('div');
+          row.className = 'file-row';
+          const nameEl = document.createElement('span');
+          nameEl.className = 'file-name';
+          nameEl.textContent = fileName;
+          const saveBtn = document.createElement('button');
+          saveBtn.className = 'copy-btn file-save';
+          saveBtn.innerHTML = SAVE_ICON;
+          const saveLabel = document.createElement('span');
+          setI18nText(saveLabel, 'retrieve.save');
+          saveBtn.appendChild(saveLabel);
+          saveBtn.addEventListener('click', save);
+          row.append(nameEl, saveBtn);
+          if (preview) {
+            const item = document.createElement('div');
+            item.className = 'saved-item';
+            item.append(preview, row);
+            wrap.appendChild(item);
             wrap.classList.add('show');
+          } else {
+            listRows.push(row);
           }
         }
-        setI18nText(document.getElementById('output-box'), 'retrieve.files_ready', { files: fileNames.join('\n') });
+        if (listRows.length) {
+          const title = document.createElement('div');
+          title.className = 'file-list-title';
+          setI18nText(title, 'retrieve.files_count', { n: secret.items.length });
+          box.append(title, ...listRows);
+        } else {
+          box.classList.add('is-summary');
+          setI18nText(box, multi ? 'retrieve.files_count' : 'retrieve.files_one', { n: secret.items.length });
+        }
       }
       clearTimeout(progressTimer);
       progressText.textContent = '100%';
@@ -1441,6 +1480,7 @@ function bindEvents() {
   initTtlSelects();
   document.getElementById('brand-link').addEventListener('click', e => {
     e.preventDefault();
+    resetCreateResult();
     leaveScreen();
   });
   document.getElementById('btn-open-retrieve').addEventListener('click', () => {

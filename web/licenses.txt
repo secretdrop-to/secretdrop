@@ -9,22 +9,17 @@ SecretDrop
 SecretDrop includes the following third-party components, unmodified unless noted.
 
 
-js/vendor/argon2.js
-  argon2-browser 1.18.0 (dist/argon2-bundled.min.js)
-  Copyright © 2021 Antelle
+js/vendor/hash-wasm-argon2.min.js
+  hash-wasm 4.13.0 (dist/argon2.umd.min.js)
+  Copyright (c) 2020 Dani Biró
   MIT License, full text below
-  https://github.com/antelle/argon2-browser
-  SHA-256 77c64b946baf1a5116dc591f4b9965d636b1b455f75edd2d4a587cb75e01687b
+  https://github.com/Daninet/hash-wasm
+  SHA-256 acfe11b015852f593aaddc51116f71dc7850e4551e6b34d42c1f88cf39635f03
 
-  Includes runtime code from Emscripten
-  Copyright (c) 2010-2014 Emscripten authors
-  MIT License, full text below
-  https://github.com/emscripten-core/emscripten
-
-  Includes the Argon2 reference implementation
-  Copyright 2015 Daniel Dinu, Dmitry Khovratovich, Jean-Philippe Aumasson, and Samuel Neves
-  Licensed under CC0 1.0 Universal or Apache License 2.0, used here under CC0 1.0
-  https://github.com/P-H-C/phc-winner-argon2
+  Includes the BLAKE2 reference implementation, modified for hash-wasm
+  Copyright 2012 Samuel Neves
+  Licensed under CC0 1.0 Universal, the OpenSSL License or Apache License 2.0, used here under CC0 1.0
+  https://github.com/BLAKE2/BLAKE2
 
 
 js/vendor/qrcode.min.js
@@ -69,7 +64,7 @@ Icons (inline SVG in the pages and in js/app.js, some adapted)
 
 
 MIT License
-(applies to argon2-browser, Emscripten, QRCode.js, QR Code Generator for JavaScript and Feather, each with its copyright notice above)
+(applies to hash-wasm, QRCode.js, QR Code Generator for JavaScript and Feather, each with its copyright notice above)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 

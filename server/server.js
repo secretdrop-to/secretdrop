@@ -325,7 +325,9 @@ app.post(
       if (onionFile && onionFileBytes(Date.now()) + payload.length > ONION_FILE_BUDGET)
         return res.status(503).json({ error: 'Files paused' });
       const maxTtl = payload.length > 102400 ? 259200 : 604800;
-      const ttlSec = Math.min(Math.max(parseInt(ttl) || 86400, 60), maxTtl);
+      if (!['3600', '43200', '86400', '172800', '259200', '604800'].includes(ttl))
+        return res.status(400).json({ error: 'Bad request' });
+      const ttlSec = Math.min(Number(ttl), maxTtl);
       let result;
       try {
         result = txStore(
