@@ -1203,7 +1203,7 @@ select {
   color: var(--text);
   font: 400 15px/1.7 var(--font-mono);
   white-space: pre-wrap;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 .output-actions {
   display: flex;
@@ -1244,7 +1244,7 @@ select {
   color: var(--text);
   font: 400 14px/1.6 var(--font-mono);
   white-space: pre-wrap;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 .image-preview + .image-preview,
 .image-preview + .video-preview,
@@ -2083,7 +2083,7 @@ pre {
   color: var(--danger-text);
   font: 500 15px/1.5 var(--font-body);
   box-shadow: var(--shadow-pop);
-  word-break: break-word;
+  overflow-wrap: anywhere;
   pointer-events: auto;
   cursor: pointer;
   animation: toast-in 0.22s ease forwards;
@@ -2965,7 +2965,7 @@ pre {
     grid-row: 1 / span 2;
   }
   #text-mode > .field textarea {
-    flex: 1;
+    flex: 1 0 auto;
     min-height: 200px;
     resize: vertical;
   }
